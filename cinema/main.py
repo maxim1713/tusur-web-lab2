@@ -13,7 +13,7 @@ from flask import Flask, request
 from flask_restx import Api, Resource, fields, reqparse
 
 # токен, по которому проверяется размещенный сервис
-VERIFY_TOKEN = 'TUSUR-LEDIN-20261229-148AFE8C'
+VERIFY_TOKEN = 'TUSUR-LEDIN-20261230-5024EE03'
 
 app = Flask(__name__)
 # русские буквы в ответах передаются без кодов вида \u0444,
