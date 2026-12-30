@@ -1,0 +1,18 @@
+# Проверка проекта на GitHub после каждой команды git push
+name: Проверка сервиса
+on: [push]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получить файлы проекта
+        uses: actions/checkout@v7
+      - name: Установить Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Установить библиотеки
+        run: pip install -r requirements.txt
+      - name: Запустить сервер и проверить ответы
+        working-directory: cinema
+        run: sh st.sh

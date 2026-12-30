@@ -1,0 +1,12 @@
+# Настройки размещения на render.com
+services:
+  - type: web
+    name: tusur-web-lab2
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --chdir cinema --workers 1 -b 0.0.0.0:$PORT main:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.10
